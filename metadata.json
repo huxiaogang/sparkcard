@@ -1,0 +1,6 @@
+{
+  "name": "SparkCard",
+  "description": "A minimalist, beautiful, and efficient offline flashcard app supporting categorized management, 3D flip memory, and LaTeX math rendering.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["offline_storage", "animations"]
+}
