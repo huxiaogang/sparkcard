@@ -191,24 +191,26 @@
                                     <div className="absolute -top-2 -left-1 z-10 bg-white text-emerald-600 text-[8px] font-black px-2.5 py-0.5 rounded-full shadow-md tracking-[0.15em] border border-emerald-50">
                                         FOR TODAY
                                     </div>
-                                    <div 
-                                        className={`w-full h-full relative preserve-3d transition-transform duration-500 cursor-pointer ${isHomeCardFlipped ? 'rotate-y-180' : ''}`}
+                                    <motion.div 
+                                        className="w-full h-full relative preserve-3d cursor-pointer"
+                                        animate={{ rotateY: isHomeCardFlipped ? 180 : 0 }}
+                                        transition={{ duration: 0.6, type: "spring", stiffness: 260, damping: 20 }}
                                         onClick={() => setIsHomeCardFlipped(!isHomeCardFlipped)}
                                         id="daily-flip-card"
                                     >
                                         {/* Front */}
                                         <div className="absolute inset-0 bg-white/20 backdrop-blur-xl rounded-[1.5rem] p-5 flex items-center justify-center backface-hidden overflow-hidden border border-white/20">
-                                            <div className="text-lg font-bold text-white text-center leading-tight line-clamp-3">
+                                            <div className="text-2xl font-bold text-white text-center leading-tight line-clamp-3">
                                                 <MathContent text={randomCard.front} categoryId={randomCard.categoryId} />
                                             </div>
                                         </div>
                                         {/* Back */}
                                         <div className="absolute inset-0 bg-emerald-400 rounded-[1.5rem] p-5 flex items-center justify-center backface-hidden rotate-y-180 overflow-hidden shadow-inner border border-emerald-300">
-                                            <div className="text-xs font-medium text-emerald-950 text-center leading-relaxed italic line-clamp-4">
+                                            <div className="text-base font-medium text-emerald-950 text-center leading-relaxed italic line-clamp-4">
                                                 <MathContent text={randomCard.back} categoryId={randomCard.categoryId} />
                                             </div>
                                         </div>
-                                    </div>
+                                    </motion.div>
                                 </React.Fragment>
                             ) : (
                                 <div className="w-full h-full bg-white/10 backdrop-blur-md rounded-[1.5rem] flex flex-col items-center justify-center opacity-40 border border-white/10" id="empty-highlight-stub">
@@ -302,8 +304,10 @@
             const CardFlipLogic = ({ card, onEdit, onDelete, onToggleFav }) => {
                 const [flipped, setFlipped] = useState(false);
                 return (
-                    <div 
-                        className={`w-full h-full relative preserve-3d transition-transform duration-500 cursor-pointer ${flipped ? 'rotate-y-180' : ''}`}
+                    <motion.div 
+                        className="w-full h-full relative preserve-3d cursor-pointer"
+                        animate={{ rotateY: flipped ? 180 : 0 }}
+                        transition={{ duration: 0.6, type: "spring", stiffness: 260, damping: 20 }}
                         onClick={() => setFlipped(!flipped)}
                     >
                         <div className="absolute inset-0 bg-white rounded-2xl shadow-sm border border-slate-100 p-5 flex flex-col justify-between backface-hidden">
@@ -315,17 +319,17 @@
                                     <button onClick={onDelete} className="p-1 text-slate-300 hover:text-rose-500"><i data-lucide="trash-2" style={{width: 18}}></i></button>
                                 </div>
                             </div>
-                            <div className="flex-1 flex items-center justify-center font-bold text-lg text-slate-700">
+                            <div className="flex-1 flex items-center justify-center font-bold text-2xl text-slate-700">
                                 <MathContent text={card.front} categoryId={card.categoryId} />
                             </div>
                         </div>
                         <div className="absolute inset-0 bg-emerald-50 rounded-2xl shadow-sm border border-emerald-100 p-5 flex flex-col justify-between backface-hidden rotate-y-180">
                             <span className="text-[10px] font-bold text-emerald-200 uppercase tracking-tighter">Back</span>
-                            <div className="flex-1 flex items-center justify-center text-sm font-medium text-emerald-800 leading-relaxed text-center">
+                            <div className="flex-1 flex items-center justify-center text-xl font-medium text-emerald-800 leading-relaxed text-center">
                                 <MathContent text={card.back} categoryId={card.categoryId} />
                             </div>
                         </div>
-                    </div>
+                    </motion.div>
                 );
             };
 

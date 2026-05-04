@@ -172,7 +172,7 @@ export default function App() {
               </div>
             </div>
             <div className="flex-1 flex items-center justify-center overflow-hidden">
-              <div className="text-xl font-semibold text-slate-700 w-full flex justify-center">
+              <div className="text-2xl font-bold text-slate-700 w-full flex justify-center">
                 <CardContent text={card.front} categoryId={card.categoryId} />
               </div>
             </div>
@@ -186,7 +186,7 @@ export default function App() {
               <span className="text-xs font-medium px-2 py-1 bg-emerald-100/50 text-emerald-600 rounded-md">Back</span>
             </div>
             <div className="flex-1 flex items-center justify-center overflow-hidden">
-              <div className="text-lg text-emerald-800 leading-relaxed w-full flex justify-center">
+              <div className="text-xl text-emerald-800 leading-relaxed w-full flex justify-center">
                 <CardContent text={card.back} categoryId={card.categoryId} />
               </div>
             </div>
@@ -223,13 +223,13 @@ export default function App() {
               >
                 {/* Front */}
                 <div className="absolute inset-0 bg-white/20 backdrop-blur-xl rounded-[1.5rem] p-5 flex items-center justify-center backface-hidden overflow-hidden border border-white/20">
-                   <div className="text-lg font-bold text-white text-center leading-tight line-clamp-3">
+                   <div className="text-2xl font-bold text-white text-center leading-tight line-clamp-3">
                      <CardContent text={randomCard.front} categoryId={randomCard.categoryId} />
                    </div>
                 </div>
                 {/* Back */}
                 <div className="absolute inset-0 bg-emerald-400 rounded-[1.5rem] p-5 flex items-center justify-center backface-hidden rotate-y-180 overflow-hidden shadow-inner border border-emerald-300">
-                   <div className="text-xs font-medium text-emerald-950 text-center leading-relaxed italic line-clamp-4">
+                   <div className="text-base font-medium text-emerald-950 text-center leading-relaxed italic line-clamp-4">
                      <CardContent text={randomCard.back} categoryId={randomCard.categoryId} />
                    </div>
                 </div>
